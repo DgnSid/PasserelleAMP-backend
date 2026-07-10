@@ -28,7 +28,7 @@ export class CreateMentorDto {
   )
   @Matches(/^\+?[0-9]{8,15}$/, {
     message:
-      'Le numéro WhatsApp doit être un numéro valide (ex: +237699112233)',
+      'Le numéro WhatsApp doit être un numéro valide (ex: +22990123456)',
   })
   whatsappNumber: string;
 
