@@ -45,7 +45,21 @@ cp .env.example .env     # Supabase URL + service-role key, JWT secret, CORS ori
 npm run start:dev        # http://localhost:3001/api
 ```
 
-Tests:
+## Admin account
+
+There is no default admin. Passwords are hashed with scrypt (Node's built-in `crypto`), never stored in plain text.
+
+```bash
+node scripts/hash-password.js "a-strong-password"
+```
+
+Then insert the admin in Supabase with the printed value:
+
+```sql
+insert into "admins" ("email", "password_hash") values ('you@example.com', '<printed value>');
+```
+
+## Tests
 
 ```bash
 npm run test
@@ -54,4 +68,4 @@ npm run test:e2e
 
 ## Author
 
-**Sid Deguenon**, full stack developer — [GitHub](https://github.com/DgnSid) · [LinkedIn](https://linkedin.com/in/sid-deguenon368561313)
+**Sid DEGUENON**, full stack developer — [GitHub](https://github.com/DgnSid) · [LinkedIn](https://linkedin.com/in/sid-deguenon368561313)
