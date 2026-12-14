@@ -6,6 +6,7 @@ import {
 import { JwtService } from '@nestjs/jwt';
 import { SupabaseService } from '../supabase/supabase.service';
 import { LoginDto } from './dto/login.dto';
+import { verifyPassword } from './password';
 
 interface AdminRow {
   id: string;
@@ -28,7 +29,7 @@ export class AuthService {
       .maybeSingle<AdminRow>();
 
     if (error) throw new InternalServerErrorException(error.message);
-    if (!admin || password !== admin.password_hash) {
+    if (!admin || !verifyPassword(password, admin.password_hash)) {
       throw new UnauthorizedException('Identifiants invalides');
     }
 

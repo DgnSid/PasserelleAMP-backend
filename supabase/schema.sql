@@ -84,14 +84,12 @@ insert into "domains" ("name", "slug") values
   ('Environnement et Développement Durable', 'environnement-developpement-durable');
 
 -- ============================================================
--- 4. Seed : compte admin par defaut
---    email    : admin@passerelle.dev
---    password : Passerelle2026!
---    ⚠️ Changez ce mot de passe apres le premier test (via un UPDATE SQL,
---    il n'y a pas encore d'ecran "changer mon mot de passe" dans le dashboard).
+-- 4. Compte admin
+--    Aucun compte par defaut. Pour creer un admin :
+--      1) node scripts/hash-password.js "votre-mot-de-passe-fort"
+--      2) insert into "admins" ("email", "password_hash")
+--         values ('vous@exemple.com', '<valeur affichee par le script>');
 -- ============================================================
-insert into "admins" ("email", "password_hash") values
-  ('admin@passerelle.dev', '$2b$10$K1S.CXtxUCLg8kLmjr1KPepk.m0R.o0XyHrBz6UWNtBhsJTgGedBK');
 
 -- ============================================================
 -- 5. Row Level Security
